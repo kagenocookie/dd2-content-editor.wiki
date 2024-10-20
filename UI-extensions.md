@@ -34,12 +34,12 @@ definitions.override('items', {
 * `conditional`
     * Shows the field only when a condition is true
     * Parameters:
-        * condition (`fun(ctx: UIContainer): boolean`): The text to display in the tooltop
+        * condition (`fun(ctx: UIContainer): boolean`): The display condition callback
 * `parent_field_conditional`
     * Shows the field only when a field on the parent containing object is equal to the given value
     * Parameters:
         * field (`string`): The field on the parent to check
-        * showValue (`any`): The value it should be equal to to show
+        * showValue (`any`): The value to compare the referenced field with for this field to show
 * `object_explorer`
     * Shows an object explorer section below the field (`object_explorer:handle_address(object)`)
 * `space_before`
