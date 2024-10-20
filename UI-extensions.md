@@ -1,4 +1,3 @@
-## UI Extensions
 The content editor allows modders to define custom UI extensions to be displayed alongside / instead of specific objects or fields.
 
 An new extension can be defined with:
