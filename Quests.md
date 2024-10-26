@@ -8,6 +8,18 @@ I've grouped up by quest ID most of the important data into the Quests tab in th
 
 One thing to keep in mind, most of the quest logic is based on "what's the current state" type of conditions instead of "when this happens, do this", which can make it a bit hard to reason about when what happens and making sure all situations are covered. I feel like Capcom dealt with that by just making more quest processors for every single thing which just makes it all even more convoluted.
 
+## Current issues for custom quests
+- current quest related files in natives/.. are out of date for the latest version, need to be remade following the instructions in this doc
+- custom talk events (using app.AISituationTaskStateTalkToPlayer): UI freezes up (can't pause) and no talk event happens, NPC returns to his routine
+    - TalkTo is fine, returns Continue (with my hook, that is, cause of those pesky enums)
+    - isEventPlayable is true with no custom changes
+    - but then something dies somewhere
+    - TalkTo.updateImpl() is not called again
+    - the task keeps shitting itself and making the NPC psychotic even when he's just waiting there, so that's probably what to look into
+- Figuring out custom dialogue voices
+- Probably a ton of other things as well
+
+
 ### NPC overrides
 NPC overrides let you override NPC behaviour - their schedule, whether they spawn or not, costume/appearance (for NPC specific variants like Sven's outfit in the Ornate box quest), npc job, combat job (including making them equip a custom weapon, making them able to fight), crime group, morgue (Vernworth or Battahl), or some coffin setting (not sure what this does exactly).
 
