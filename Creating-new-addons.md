@@ -7,6 +7,6 @@ The content editor expects a specific flow for optimal behavior for addons. The 
 - the importer function should then either update or create a new runtime entity instance, and ensure all the data is in the right place for the game to use it
     - for entities where adding data to the game one by one might be expensive, there's also a `data_imported` event so the imported entities can be bulk inserted into the game
     - the payload of the event contains an object like {[entity_type] = {entity1, entity2}}, with a separate array for each unique type of entity that was imported in this batch
-    - example: https://github.com/kagenocookie/dd2-content-editor/blob/master/reframework/autorun/quest_editor/database.lua
+    - example: https://github.com/kagenocookie/dd2-content-editor/blob/master/reframework/autorun/quest_editor/database.lua#L550
 
 Very simple importer + editor example: https://github.com/kagenocookie/dd2-content-editor/blob/master/reframework/autorun/editor_shops.lua
