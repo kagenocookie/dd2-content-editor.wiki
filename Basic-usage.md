@@ -8,3 +8,7 @@ Once ingame, the main settings are under the content database section. As of now
 
 Some entity changes require a full game restart, most of the time there should be a notification in the UI when such changes are made.
 
+## Editor guide
+To make a new mod bundle with the content editor, start off by enabling the editor and going into the User tab and set your name and a default description. This will be saved to all newly created bundles, but can be edited per bundle later. Then, pick a name and create a new bundle from the data bundles tab.
+
+Now check out the other editor tabs and windows and figure out what you want to add or modify.
