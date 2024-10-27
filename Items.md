@@ -1,8 +1,13 @@
 Rough outline of how items work and how to edit / create them:
 
-## TODO
-- Item icons
-- Names
+## General
+Custom item names and descriptions can be overridden through the item editor UI. 
+
+To provide a custom icon:
+- prepare a .tex file for your icon or icons. This can be a single 160x156 texture or a tile grid of them similar to how the basegame does - example file `natives/stm/gui/ui01/common/item/c00/tex_ui01c00_00_iam.tex.760230703`
+- make a copy of any file in `natives/stm/appsystem/gui/prefab/textureholder/npcart/*.pfb.17`
+- point the texture file inside it it to your .tex file (most easily edited with [RszTool fork](https://github.com/lingsamuel/RszTool).
+- in the item editor, provide the path to your .pfb file and configure the UV placement
 
 ## Consumables
 1. Use the consumable preset
@@ -15,13 +20,12 @@ Use material preset, configure the parameters
 ## Armors (tops, pants, mantles, helms)
 Each armor item needs to have a corresponding style entry, which then also has one or more prefabs defined.
 So:
-1. armor catalogs: Create the mesh and skin catalog entry for your custom armor (Tops + TopsSkin, Pants + PantsSkin, ...)
-2. armor catalogs: (at the moment) save your bundle and manually edit the paths in the JSON (end goal:) enter the paths to your pfb files
-3. style editor: (TODO: add new style button to UI) find an existing style entry, add it to your bundle, save, manually edit the bundle JSON to a new unused ID
-4. style editor: create a style entry and point it to your newly added armor catalog mesh and skin
-5. item editor: pick an armor preset of the type of armor you're adding
-6. item editor: set your values to whatever you want
-7. item editor: copy the ID from your custom style into the StyleNo field on the item (TODO will eventually add a dropdown picker here)
+1. armor catalogs: create the mesh and skin catalog entry for your custom armor (Tops + TopsSkin, Pants + PantsSkin, ...)
+2. armor catalogs: enter the paths to your .pfb files
+3. style editor: create a style entry and point it to your newly added armor catalog mesh and skin, configure any settings as you deem fit
+4. item editor: pick an armor preset of the type of armor you're adding
+5. item editor: set your values to whatever you want
+6. item editor: copy the ID from your custom style into the StyleNo field on the item (TODO will eventually add a dropdown picker here)
 
 ## Weapons
 TODO
