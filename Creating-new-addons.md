@@ -10,4 +10,4 @@ The content editor expects a specific flow for optimal behavior for addons. The 
     - during a full bundle load, the event is triggered only for entities whose instance changed during the bundle import, meaning either a new entity that is not yet present in the game data, or a new entity instance was created/replaced. It is also triggered for any single load or reimport of an entity.
     - example: https://github.com/kagenocookie/dd2-content-editor/blob/master/reframework/autorun/quest_editor/database.lua#L550
 
-Very simple importer + editor example: https://github.com/kagenocookie/dd2-content-editor/blob/master/reframework/autorun/editor_shops.lua
+Simple addon example (retrieval of existing data, defining a new entity type, basic editor window and tab, a few UI display field overrides): https://github.com/kagenocookie/dd2-content-editor/blob/0dfc82668e4d2848bbdff3370e62842bdb247cf5/reframework/autorun/editor_shops.lua
