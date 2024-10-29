@@ -11,3 +11,58 @@ The content editor expects a specific flow for optimal behavior for addons. The 
     - example: https://github.com/kagenocookie/dd2-content-editor/blob/master/reframework/autorun/quest_editor/database.lua#L550
 
 Simple addon example (retrieval of existing data, defining a new entity type, basic editor window and tab, a few UI display field overrides): https://github.com/kagenocookie/dd2-content-editor/blob/0dfc82668e4d2848bbdff3370e62842bdb247cf5/reframework/autorun/editor_shops.lua
+
+## Snippets
+Extend the content database with a new entity type
+```lua
+local udb = require('content_editor.database')
+udb.register_entity_type('event_context', {
+    import = function (data, instance)
+        --- @cast instance EventContext|nil
+        local instance = instance or {}
+        instance.data = import_handlers.import('app.SuddenQuestSelectData', data.data, instance.data)
+        sdk.get_managed_singleton('app.SomeManager').MyDataList[instance.id] = instance.data
+        return instance
+    end,
+    export = function (entity)
+      return {
+        data = import_handlers.export(entity.data, 'app.SuddenQuestSelectData')
+      }
+    end,
+    delete = delete_event_context,
+    root_types = {'app.SuddenQuestSelectData'},
+    insert_id_range = {100000, 999000},
+})
+```
+
+Add a new editor window and tab:
+```lua
+local udb = require('content_editor.database')
+local editor = require('content_editor.editor')
+local ui = require('content_editor.ui') -- this import provides some common editor features to simplify editor code
+
+editor.define_window('my_custom_editor', 'Nice title', function (state)
+  -- write any imgui code you want here
+  imgui.text('Hello, world!')
+
+  -- simple way to offer customizable presets when creating new entities, presets are located in reframework/data/usercontent/presets/object_type/`
+  if editor.active_bundle then
+    local create, preset = ui.editor.create_button_with_preset(state, 'object_type', 'new_ctx', 'New event')
+    if create then
+      -- create a new entity with some initial values, can be taken from a preset or defined manually
+      local newEntity = udb.insert_new_entity('object_type', editor.active_bundle, preset or {})
+      ui.editor.set_selected_entity_picker_entity(state, 'object_type', newEntity)
+    end
+  end
+
+  -- easy-to-use entity picker
+  local selectedEntity = ui.editor.entity_picker('quest', state)
+
+  -- do something to display the entity here
+  if selectedEntity then
+    imgui.text('ID: ' .. selectedEntity.id)
+  end
+end)
+
+editor.add_tab('my_custom_editor')
+```
