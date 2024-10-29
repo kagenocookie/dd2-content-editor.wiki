@@ -11,7 +11,7 @@ Some entity changes require a full game restart, most of the time there should b
 ## Editor guide
 To make a new mod bundle with the content editor, start off by enabling the editor and going into the User tab and set your name and a default description. This will be saved to all newly created bundles, but can be edited per bundle later. Then, pick a name and create a new bundle from the data bundles tab.
 
-Now check out the other editor tabs and windows and figure out what you want to add or modify. Note that in addition to the basic tabs, there's also a `<open new window>` dropdown in the top right that lets you open up an individual editor in a separate window. Most notably, there's the "dev tools" and "data console" windows that aren't present on the base editor that have some useful tools for developing and testing additions.
+Now check out the other editor tabs and windows and figure out what you want to add or modify. Note that in addition to the basic tabs, there's also a `<open new window>` dropdown in the top right that lets you open up an individual editor in a separate window. Most notably, there's the "dev tools" and "data console" windows that aren't present on the base editor that have some useful tools for developing and testing additions. * _Keep in mind that having the same object open in multiple windows can lead to issues with the UI_
 
 Types of data that can be modified depends on the prepared editors - someone needs to manually write up a Lua script to fetch the data that is already in the game and how to serialize those to a Lua object. The content editor provides several tools to simplify that process as well as for displaying UI.
 
