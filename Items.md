@@ -28,4 +28,8 @@ So:
 6. item editor: copy the ID from your custom style into the StyleNo field on the item (TODO will eventually add a dropdown picker here)
 
 ## Weapons
-TODO
+1. Prepare the item data
+2. Copy an existing weapon .pfb file of whatever weapon type you're trying to make (appsystem/equipment/wp/*)
+3. Make sure the component app.Weapon -> WeaponID field inside the .pfb matches the ID of the ingame weapon entity, otherwise the game can crash on unpause. Disabling the bundle with the custom weapon and reloading should fix it (the game removes unknown items automatically).
+4. Set the .pfb path in the editor
+5. Configure offsets - existing offset settings are displayed below the editor
