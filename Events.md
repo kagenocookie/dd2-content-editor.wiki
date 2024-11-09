@@ -34,7 +34,7 @@ One thing to keep in mind, only one event can be active at a time. This is a har
 - app.SuddenQuestEntity update method checks all ContextDataList items and adds all that are "executable" to the _ExecutableList field
 - app.SuddenQuestEntity:checkStartCondition() is then called and the event activates as soon as this returns true
 
-Relevant sources:
+Relevant sources (I won't be actively keeping these up to date, they may no longer be fully correct at some point if they update this):
 ```cs
 public class SuddenQuestEntity
 {
@@ -100,4 +100,41 @@ public class SuddenQuestCondition
         return _Operator != Or;
     }
 }
+```
+
+Almost 1:1 Lua snippet for the checkStartCondition method
+```lua
+local this = sdk.get_managed_singleton('app.SuddenQuestManager')._EntityDict[114700]
+if not this then print('entity not found') end
+
+if this._CurrentPhase == 0 then print('phase 0') end
+if this._ExecutableList:get_Count() == 0 then print('list empty') end
+
+local loc = sdk.get_managed_singleton('app.AIAreaManager'):getKeyLocationNode(this:get_StartLocation())
+if loc == nil then print('loc is nul') end
+
+local player = sdk.get_managed_singleton('app.CharacterManager'):get_ManualPlayer()
+if not player then print ('no player') end
+local transform = player:get_Transform()
+local xdist = loc:get_Pos().x - transform:get_UniversalPosition().x
+local ydist = loc:get_Pos().y - transform:get_UniversalPosition().y
+local distanceSqr = xdist * xdist + ydist * ydist;
+if this:get_StartDistanceMin() * this:get_StartDistanceMin() > distanceSqr or this:get_StartDistanceMax() * this:get_StartDistanceMax() < distanceSqr then
+    print('distance issue')
+end
+
+if player:get_IsStandOnCharacter() or player:get_IsClimbOnCharacter() then
+    print('cease your acrobatics, Arisen')
+end
+
+local BattleManager = sdk.get_managed_singleton('app.BattleManager')
+if BattleManager._BattleMode == 2 then print('in battle') end
+
+local TimeManager = sdk.get_managed_singleton('app.TimeManager')
+if this._LastHour ~= -1 and this._LastDay ~= -1 and
+    (TimeManager._TimeData:get_InGameHour() + 24 * (TimeManager._TimeData:get_InGameDay() - this._LastDay) - this._LastHour < this.IntervalHour)
+    then
+    print('time limit')
+end
+print('end')
 ```
