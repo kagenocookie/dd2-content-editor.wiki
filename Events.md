@@ -74,7 +74,7 @@ public class SuddenQuestEntity
         }
 
         // check interval cooldown time
-        if (_LastHour == -1 && _LastDay == -1 && TimeManager._TimeData.InGameHour + 24 * (TimeManager_TimeData.InGameDay - _LastDay) - _LastHour < IntervalHour) {
+        if (_LastHour != -1 && _LastDay != -1 && TimeManager._TimeData.InGameHour + 24 * (TimeManager_TimeData.InGameDay - _LastDay) - _LastHour < IntervalHour) {
             return false;
         }
 
