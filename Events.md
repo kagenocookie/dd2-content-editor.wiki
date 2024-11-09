@@ -86,7 +86,7 @@ public class SuddenQuestCondition
 {
     public bool evaluate()
     {
-        if (_ConditionArray.Count == 0) return false;
+        if (_ConditionArray.Count == 0) return true;
 
         foreach (var cond in _ConditionArray) {
             if (cond.evaluate()) {
