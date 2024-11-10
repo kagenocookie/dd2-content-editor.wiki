@@ -40,7 +40,7 @@ public class SuddenQuestEntity
 {
     public bool checkStartCondition()
     {
-        if (_CurrentPhase == app.SuddenQuestEntity.Phase.Standby) return false; // Standby = 0
+        if (_CurrentPhase != app.SuddenQuestEntity.Phase.Standby) return false; // Standby = 0
         if (_ExecutableList.Count == 0) return false;
 
         app.AIWorldGraphNode? startLocation = app.AIAreaManager.Instance.getKeyLocationNode(StartLocation);
@@ -107,7 +107,7 @@ Almost 1:1 Lua snippet for the checkStartCondition method
 local this = sdk.get_managed_singleton('app.SuddenQuestManager')._EntityDict[114700]
 if not this then print('entity not found') end
 
-if this._CurrentPhase == 0 then print('phase 0') end
+if this._CurrentPhase ~= 0 then print('phase not 0') end
 if this._ExecutableList:get_Count() == 0 then print('list empty') end
 
 local loc = sdk.get_managed_singleton('app.AIAreaManager'):getKeyLocationNode(this:get_StartLocation())
