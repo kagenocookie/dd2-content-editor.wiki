@@ -14,10 +14,10 @@ One thing to keep in mind, only one event can be active at a time. This is a har
 
 ## Event enemy spawning logic
 - each enemy spawn request set has a list of predefined enemies it can spawn (character id + min/max count + chance), and a total count.
-- each enemy spawn row has a group property (A/B/C/D/...). Whenever a spawn is requested, the game picks one group (or does it follow some sort of algorithm?) and evaluates all the rows for that group. Spawn groups can have conditions in the InitSetDatas object.
+- each enemy spawn row has a group property (A/B/C/D/...). Whenever a spawn is requested, the game groups up these spawn sets based on their RandomStart and RandomEnd flag, one for each of these groups, and evaluates all the rows for that group. Spawn groups can have additional conditions in the InitSetDatas object.
     - SetCount: determines how many enemies should spawn for this group
     - TimeZoneEnum: likely to limit spawns to a specific timezone (dawn, dusk, ...), though events seem to always allow all timezones
-    - SystemFlag: not sure what this does exactly
+    - SystemFlag: used to group up spawn sets
     - Random: seems to be always 100, I assume it could be the "max int" for the random dice rolls later
 - then, it picks random rows to spawn from the chosen group
     - there's 2 ways this could be done, I'm not sure which one the game is using:
@@ -26,6 +26,7 @@ One thing to keep in mind, only one event can be active at a time. This is a har
     - each row has a min/max number of enemies it can spawn, where X = min spawned, and Y = max spawned count
     - adds the chosen enemies to the generated set
     - repeat until we've either exhausted all enemy set rows or reached the SetCount limit
+    - the algorithm uses the AutoSetGuid to ensure the same row doesn't get spawned twice - these need to be unique
 - spawn the generated set of enemies
 
 ## Execution logic
