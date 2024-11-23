@@ -5,9 +5,7 @@ Custom item names and descriptions can be overridden through the item editor UI.
 
 To provide a custom icon:
 - prepare a .tex file for your icon or icons. This can be a single 160x156 texture or a tile grid of them similar to how the basegame does - example file `natives/stm/gui/ui01/common/item/c00/tex_ui01c00_00_iam.tex.760230703`
-- make a copy of any file in `natives/stm/appsystem/gui/prefab/textureholder/npcart/*.pfb.17`
-- point the texture file inside it it to your .tex file (most easily edited with [RszTool fork](https://github.com/lingsamuel/RszTool).
-- in the item editor, provide the path to your .pfb file and configure the UV placement
+- in the item editor, provide the path to your .tex file and configure the UV placement
 
 ## Consumables
 1. Use the consumable preset
