@@ -16,14 +16,14 @@ To provide a custom icon:
 Use material preset, configure the parameters
 
 ## Armors (tops, pants, mantles, helms)
-Each armor item needs to have a corresponding style entry, which then also has one or more prefabs defined.
+Each armor item needs to have a corresponding style entry, which then also has one or more armor catalog prefabs defined.
 So:
 1. armor catalogs: create the mesh and skin catalog entry for your custom armor (Tops + TopsSkin, Pants + PantsSkin, ...)
 2. armor catalogs: enter the paths to your .pfb files
-3. style editor: create a style entry and point it to your newly added armor catalog mesh and skin, configure any settings as you deem fit
-4. item editor: pick an armor preset of the type of armor you're adding
-5. item editor: set your values to whatever you want
-6. item editor: copy the ID from your custom style into the StyleNo field on the item (TODO will eventually add a dropdown picker here)
+3. styles: create a style entry and point it to your newly added armor catalog mesh and skin, configure any settings as you deem fit
+4. item data: pick an armor preset of the type of armor you're adding
+5. item data: select your custom style for the StyleNo field on the item
+6. item data: set the other parameters to whatever you want
 
 ## Weapons
 1. Add a weapon entity
