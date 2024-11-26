@@ -1,7 +1,5 @@
 The basic idea of the mod is that the user downloads a bundle JSON file that contains a list of entities with data that should be modified, places it in the right folder (`GAMEDIR/reframework/data/usercontent/bundles/`), and that's it. 
 
-When first launching (and whenever the game version or content addons change), the game will freeze up for a bit in order to build up a nice friendly cache of all the object types that are used by the mod so don't worry if the game becomes unresponsive the first time or after updates. Last I checked, this takes about 25s on my machine. Subsequent launches should be fast since it's just fetching the cached data.
-
 Once ingame, the main settings are under the content database section. As of now, this includes all loaded bundles load order and a button for making the content editor visible. Load order is only relevant in case multiple bundles modify the same entity - the last, highest numbered bundle's version ends up as the active version. 
 
 ![image](https://github.com/user-attachments/assets/78135b14-35cc-4828-baef-051d6132facb)
