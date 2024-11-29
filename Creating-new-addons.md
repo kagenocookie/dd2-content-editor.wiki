@@ -28,19 +28,18 @@ udb.register_entity_type('shop', {
             data = import_handlers.export(instance.runtime_instance, 'app.ItemShopParam')
         }
     end,
-    import = function (data, instance)
-        instance = instance or {}
+    import = function (data, entity)
+        -- the entity instance received here can be either an empty one when creating a new entity (meaning it only has the ID and type set), or a full existing one
         -- this converts the json object from the export function back into the game class structure
         -- by passing in the existing runtime instance in the 3rd parameter we already update all the data into the instance if it exists
-        instance.runtime_instance = import_handlers.import('app.ItemShopParam', data.data, instance.runtime_instance)
+        entity.runtime_instance = import_handlers.import('app.ItemShopParam', data.data, entity.runtime_instance)
         -- if the shop does not exist and the game stores them in a dictionary, then we'd add it to its catalog here, this here is just illustrative and not actually functional
-        if not ItemManager._ItemsCatalog:ContainsKey(data.id) then
-            ItemManager._ItemsCatalog[data.id] = instance.runtime_instance
+        if not ShopManager._ShopData:ContainsKey(data.id) then
+            ShopManager._ShopData[data.id] = entity.runtime_instance
         end
-        return instance
     end,
     -- the content editor supports different kinds of delete types depending on what is possible to do safely, if no delete is supported the method can just be left unspecified, which will be treated as not deletable.
-    delete = function (instance)
+    delete = function (entity)
         return 'not_deletable'
     end,
     -- generates an automatic label for the entity, if you want to show more than just entity type + ID, maybe add the name of the object or similar
@@ -48,10 +47,10 @@ udb.register_entity_type('shop', {
         return 'Shop ' .. entity.id .. ': ' .. entity.runtime_instance:get_ShopName()
     end,
     -- we need to define a range in which custom object IDs can be generated. This should be defined such that it minimizes the odds of conflicting with base game objects
-    -- if the IDs are numerical, maybe just make the range start at something at least 3x higher than the basegame max id
+    -- if the IDs are sequential, maybe just make the range start at something at least 3x higher than the basegame max id
     -- if the IDs are randomized (hashes), consider making the IDs lower than the lowest non-zero hash number
     insert_id_range = {1000, 999000},
-    -- the types for which to autogenerate type cache data, should basically be a list of types that the entity stores
+    -- the types for which to pre-generate type cache data, should basically be a list of types that the entity references
     root_types = {'app.ItemShopParam'},
     -- if the IDs are based on an ingame enum, it should be set here, otherwise can be left unset
     -- this will also replace the selections on any reference of the enum with the entity labels and include any custom entities
@@ -174,7 +173,7 @@ sdk.hook(
 ```
 
 ## Defining the editor
-Most of the editors are locked behind the core.editor_enabled setting which allows us to skip editor setup and optimize some things which may lead to better performance and less bug reports for users. This setting could also be used to skip registering unknown entities for the editor's sake and reduce memory consumption on that front as well.
+Most of the editors are locked behind the `core.editor_enabled` setting which allows us to skip editor setup and optimize some things which may lead to better performance and less bug reports for users. This setting could also be used to skip registering unknown entities that are only needed when editing and reduce memory consumption on that front as well.
 
 ```lua
 local core = require('content_editor.core')
@@ -220,7 +219,7 @@ if core.editor_enabled then
 end
 ```
 
-For change how certain objects are imported as well as UI display, the content editor supports additional overrides per class and per field to make things easier to deal with. See also https://github.com/kagenocookie/dd2-content-editor/wiki/UI-extensions.
+For changing how certain objects are serialized as well as UI display, the content editor supports additional overrides per class and per field to make things easier to deal with. See also https://github.com/kagenocookie/dd2-content-editor/wiki/UI-extensions.
 ```lua
 local definitions = require('content_editor.definitions')
 local enums = require('content_editor.enums')
@@ -229,13 +228,13 @@ local ui = require('content_editor.ui')
 definitions.override('', {
     ['app.ItemShopBuyParam'] = {
         fields = {
-            _ItemId = { uiHandler = ui.handlers.common.enum(enums.get_enum('app.ItemIDEnum')) }
+            _ItemId = { uiHandler = ui.handlers.common.enum('app.ItemIDEnum') }
         },
         toString = function (value) return 'Buy ' .. enums.get_enum('app.ItemIDEnum').get_label(value._ItemId) end
     },
     ['app.ItemShopSellParam'] = {
         fields = {
-            _ItemId = { uiHandler = ui.handlers.common.enum(enums.get_enum('app.ItemIDEnum')) }
+            _ItemId = { uiHandler = ui.handlers.common.enum('app.ItemIDEnum') }
         },
         toString = function (value) return 'Sell ' .. enums.get_enum('app.ItemIDEnum').get_label(value._ItemId) end
     },
