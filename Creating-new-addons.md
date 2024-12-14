@@ -81,7 +81,7 @@ udb.events.on('get_existing_data', function ()
 end)
 ```
 
-For updating the data, usually I find that if it's a System.Collections.Generic.Dictionary or System.Collections.Generic.List, I just add new entries during the entity's import method. If it's an array, then the `data_imported` event can be used instead, since arrays are immutable, so we don't create new arrays for each single imported entity.
+For updating the data, usually I find that if it's a System.Collections.Generic.Dictionary or System.Collections.Generic.List, I just add new entries during the entity's import method. If it's an array, then the `entities_created` and `entities_updated` events can be used instead, since arrays are immutable, so we don't create new arrays for each single imported entity.
 
 `data` contains an object in the structure `{[entity_type] = {entity1, entity2}}`, with a separate array for each unique type of entity that was imported in this batch. During a full bundle load, the event is triggered only for entities whose instance changed during the bundle import, meaning either a new entity that is not yet present in the game data, or a new entity instance was created/replaced. It is also triggered for any single load or reimport of an entity.
 
@@ -89,7 +89,7 @@ For updating the data, usually I find that if it's a System.Collections.Generic.
 local udb = require('content_editor.database')
 local helpers = require('content_editor.helpers')
 
-udb.events.on('data_imported', function (data)
+udb.events.on('entities_created', function (data)
     if data.shop and #data.shop > 0 then
         local shopInstances = utils.pluck(data.shop, 'runtime_instance')
         -- this function may also want to filter out instances that are already stored in the array
