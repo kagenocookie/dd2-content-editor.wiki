@@ -11,7 +11,7 @@ Rough outline of how items work and how to edit / create them. Start by reading 
 - Save
 
 ## Hiding armor parts
-- `xxHideParts` represents the parts of the mesh that are displayed when an item is using this style
+- `<something>HideParts` fields represent the parts of the mesh that are displayed when an item is using this style
 - The actual part that gets toggled completely depends on the item and they're not consistent so just try which checkbox does what
 
 ## Swapping armor parts
