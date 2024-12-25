@@ -8,6 +8,7 @@ Rough outline of how items work and how to edit / create them. Start by reading 
 - Depending on the item type, there's going to be a lot or a little less fields here
 - Don't be afraid of just clicking stuff and seeing what happens, it's not going to break your game or anything
 - Edit whichever fields you want to edit
+- Move into active bundle
 - Save
 
 ## Hiding armor parts
