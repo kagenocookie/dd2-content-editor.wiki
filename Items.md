@@ -1,4 +1,34 @@
-Rough outline of how items work and how to edit / create them:
+Rough outline of how items work and how to edit / create them. Start by reading the whole [basic guide](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage) because there's good knowledge there.
+
+# Editing items
+- [Set up a bundle](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage#editor-guide)
+- Open up the Items > Styles > [type of item]Style tab
+- Find the item / style you wish to edit
+- Select the variant you wish to edit (the settings are separate for male and female, if you wish to change both then do one and then repeat with the other)
+- Depending on the item type, there's going to be a lot or a little less fields here
+- Don't be afraid of just clicking stuff and seeing what happens, it's not going to break your game or anything
+- Edit whichever fields you want to edit
+- Save
+
+## Hiding armor parts
+- `xxHideParts` represents the parts of the mesh that are displayed when an item is using this style
+- The actual part that gets toggled completely depends on the item and they're not consistent so just try which checkbox does what
+
+## Swapping armor parts
+- `MeshID` / `SkinID` fields are used to select the mesh and material
+- Open up a second style window (find Styles from the `<open new window>` at the top of the main editor)
+- Find the style you wish to change INTO
+- Back in the main window, change the corresponding mesh and skin ID to the one you found in the second window
+- Press "Force swap meshes" to make the change apply in real time if you have the item equipped
+
+## Make an NPC outfit wearable
+- Open a new "NPC appearance" window
+- Open up the costume data section
+- If you wish to apply the whole outfit style as-is, find the item (items>Item data) you wish to change and set its StyleNo to that one
+- If you wish to only apply a part of it (assuming it has any toggleable parts), open up a new style window and find it there, then follow the [Swapping armor parts] section
+- If you wish to make the outfit an independent custom item instead of replacing an existing one, follow the instructions in the custom items section for preparing an Icon, and set its StyleNo to the style you found on the NPC
+
+# Adding custom items
 
 ## General
 Custom item names and descriptions can be overridden through the item editor UI. 
