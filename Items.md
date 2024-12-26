@@ -1,6 +1,6 @@
 Rough outline of how items work and how to edit / create them. Start by reading the whole [basic guide](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage) because there's good knowledge there.
 
-# Editing items
+# Editing armors
 - [Set up a bundle](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage#editor-guide)
 - Open up the Items > Styles > [type of item]Style tab
 - Find the item / style you wish to edit
