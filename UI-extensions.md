@@ -113,6 +113,12 @@ definitions.override('items', {
     * Trigger custom logic after the field is displayed
     * Parameters:
         * handler (`fun(ctx: UIContainer, changed: boolean): nil`): Callback to call
+* `button`
+    * Show a button below the field that will trigger an arbitrary action
+    * Parameters:
+        * action (`fun(ctx: UIContainer): boolean|nil changed`): Action to call. Should return true if it modifies the object
+        * label (`string`, default 'Action'): Label to display on the button
+        * tooltip (`string`, optional): Tooltip to display when hovering over the button
 
 ### Complex extensions
 These may need some more effort to make work, possibly also have per-game specifics.
