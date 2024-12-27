@@ -97,6 +97,9 @@ definitions.override('items', {
         * draw_callback (`fun(entity: DBEntity, context: UIContainer)`): The callback for drawing the entity
         * entity_getter (`fun(context: UIContainer): entity: nil|DBEntity`, optional): The function to fetch the linked entity
         * labeler (`fun(entity: DBEntity, context: UIContainer): string`, optional): The function for generating the label displayed for the linked entity
+        * ignoreId (`integer`, optional): An ID to ignore and not display a "Not found" message for (e.g. `None` enum entries)
+        * editorWindow (`string`, optional): An editor window ID to open when clicking the "Open in new window" button; the entity will be pre-selected if the window is using the standard `ui.editor.entity_picker()` method with the default editor ID
+        * editorState (`table|fun(ctx: UIContainer): table`, optional): Initial state for new editor windows (requires editorWindow to be set)
 * `getter_property`
     * Show readonly properties for a class
     * Parameters:
