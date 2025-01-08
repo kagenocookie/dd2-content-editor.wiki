@@ -28,7 +28,8 @@ The ***\<open new window\>*** dropdown in the top left lets you open up an indiv
 ### Resetting values
 If you've made some accidental changes you want to revert, or just wish to undo whatever changes you have made:
 - **if the changes aren't saved in a bundle yet**: just restart the game
-- **if you saved the changes already**: disable the bundle with the changes through the checkbox in the load order settings or delete just the entity you want to revert through the bundles tab, or the whole bundle, and **then** restart the game
+- **if you want to revert unsaved changes to what's already saved**, press "Refresh database"
+- **if you saved the changes already and want to restore to basegame values**: disable the bundle with the changes through the checkbox in the load order settings or delete just the entity you want to revert through the bundles tab, or the whole bundle, and **then** restart the game
 
 The plan is to provide some built in functionality for this eventually. For now, an alternative that shouldn't need a full restart:
 - before making any changes, store whatever you're wanting to edit into a new backup bundle
