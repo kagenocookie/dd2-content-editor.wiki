@@ -13,6 +13,8 @@ Every editor will generally have 4 parts to it. Depending on the specific type o
 
 For a holistic view, it may help to look at some of the existing editors, e.g. https://github.com/kagenocookie/dd2-content-editor/blob/0dfc82668e4d2848bbdff3370e62842bdb247cf5/reframework/autorun/editor_shops.lua.
 
+Additionally, all of the content editor API is accessible globally through the **`usercontent`** variable. It can be used for prototyping through the console or easier access to any part of the API.
+
 ## Defining the entity
 Start by defining the entity that is to be edited. The minimum requirement is having a way to get some sort of unique integer ID. Most objects in RE engine tend to have some sort of numerical ID (like an enum), in which case using that is the best solution. Failing that, sometimes there's a System.Guid instead, which could be converted to an integer maybe through the mData4L field. If there is neither then maybe have some combination of fields that are checked for equality when attempting to modify or add new objects.
 
