@@ -58,7 +58,7 @@ So:
 
 ## Weapons
 1. Weapons catalogs: Add a weapon entity and note down the ID
-2. Pfb: Copy an existing weapon .pfb file of whatever similar weapon as the type you're trying to make (appsystem/equipment/wp/*)
+2. Pfb: Copy an existing weapon .pfb file of whatever similar weapon as the type you're trying to make (appsystem/equipment/wp/*) **Make sure you're using the latest files, otherwise it won't load** - re_chunk_000.pak.patch_008 should be the last patch that modified the weapon pfb's as of when I'm writing this
 3. Pfb: Need to modify the .mesh and .mdf2 filepaths in via.render.Mesh, as well as in the InstanceInfo array (recommend using [010 editor](https://github.com/alphazolam/RE_RSZ) here, RszTool doesn't let you edit the instance infos). Also make sure the component app.Weapon -> ID field matches the ID of the ingame weapon entity, otherwise the game can crash on unpause and just not work correctly in general. 
 4. Weapon catalogs: Set the .pfb path in the editor
 5. Weapon catalogs: Configure offsets - existing offset settings are displayed below the editor
