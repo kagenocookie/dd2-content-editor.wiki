@@ -35,7 +35,7 @@ Rough outline of how items work and how to edit / create them. Start by reading 
 Custom item names and descriptions can be overridden through the item editor UI. 
 
 To provide a custom icon:
-- prepare a .tex file for your icon or icons. This can be a single 160x156 texture or a tile grid of them similar to how the basegame does - example file `natives/stm/gui/ui01/common/item/c00/tex_ui01c00_00_iam.tex.760230703`
+- prepare a .tex file for your icon or icons. This can be a single 156x156 texture or a tile grid of them similar to how the basegame does - example file `natives/stm/gui/ui01/common/item/c00/tex_ui01c00_00_iam.tex.760230703`
 - in the item editor, provide the path to your .tex file and configure the UV placement
 
 ## Consumables
