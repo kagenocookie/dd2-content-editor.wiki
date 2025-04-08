@@ -49,12 +49,14 @@ Use material preset, configure the parameters
 ## Armors (tops, pants, mantles, helms)
 Each armor item needs to have a corresponding style entry, which then also has one or more armor catalog prefabs defined.
 So:
-1. Armor catalogs: create the mesh and skin catalog entry for your custom armor (Tops + TopsSkin, Pants + PantsSkin, ...)
-2. Armor catalogs: enter the paths to your .pfb files
-3. Styles: create a style entry and point it to your newly added armor catalog mesh and skin, configure any settings as you deem fit
-4. Item data: pick an armor preset of the type of armor you're adding
-5. Item data: select your custom style for the StyleNo field on the item
-6. Item data: set the other parameters to whatever you want
+1. Create armor prefabs for each armor part mesh you have (copy any existing armor prefab from `appsystem\charaedit\ch000\parts\tops\bd\mesh`)
+2. Set the Mesh and resource paths inside the pfb to your actual meshes
+3. Armor catalogs: create the mesh and skin catalog entry for your custom armor (Tops + TopsSkin, Pants + PantsSkin, ...)
+4. Armor catalogs: enter the paths to your .pfb files
+5. Styles: create a style entry and point it to your newly added armor catalog mesh and skin, configure any settings as you deem fit
+6. Item data: pick an armor preset of the type of armor you're adding
+7. Item data: select your custom style for the StyleNo field on the item
+8. Item data: set the other parameters to whatever you want
 
 ## Weapons
 1. Weapons catalogs: Add a weapon entity and note down the ID
