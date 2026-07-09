@@ -59,9 +59,11 @@ So:
 8. Item data: set the other parameters to whatever you want
 
 ## Weapons
+I recommend using [REECE](https://github.com/kagenocookie/REE-Content-Editor) or [REasy](https://github.com/seifhassine/REasy) for file editing, as they both make things less error prone compared to other tools.
+
 1. Weapons catalogs: Add a weapon entity and note down the ID
-2. Pfb: Copy an existing weapon .pfb file of whatever similar weapon as the type you're trying to make (appsystem/equipment/wp/*) **Make sure you're using the latest files, otherwise it won't load** - re_chunk_000.pak.patch_008 should be the last patch that modified the weapon pfb's as of when I'm writing this
-3. Pfb: Need to modify the .mesh and .mdf2 filepaths in via.render.Mesh, as well as in the InstanceInfo array (recommend using [010 editor](https://github.com/alphazolam/RE_RSZ) here, RszTool doesn't let you edit the instance infos). Also make sure the component app.Weapon -> ID field matches the ID of the ingame weapon entity, otherwise the game can crash on unpause and just not work correctly in general. 
+2. Pfb: Copy an existing weapon .pfb file of whatever similar weapon as the type you're trying to make (appsystem/equipment/wp/*). **Make sure you're using the latest files, otherwise it won't load** - the recommended tools should handle that automatically for you.
+3. Pfb: Make sure the component app.Weapon -> ID field matches the ID of the ingame weapon entity, otherwise the game can crash on unpause and just not work correctly in general. If you're adding a custom .mesh / .mdf2, you need to also modify the filepaths inside the via.render.Mesh component.
 4. Weapon catalogs: Set the .pfb path in the editor
 5. Weapon catalogs: Configure offsets - existing offset settings are displayed below the editor
 6. Item data: Prepare the item data from the editor and point it to your weapon entity
