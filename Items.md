@@ -69,3 +69,17 @@ I recommend using [REECE](https://github.com/kagenocookie/REE-Content-Editor) or
 6. Item data: Prepare the item data from the editor and point it to your weapon entity
 
 If you get any sort of crashing, disabling the bundle with the custom weapon and reloading should fix the save (the game removes unknown items automatically).
+
+### Prefab editing short guide
+For standalone weapons you need to make sure you're using custom paths for the mdf2 and textures, otherwise it'll conflict with the vanilla weapons. That's the whole point of non-replacer weapons and you can't go around having to modify those. All file paths need to be a relative path like appsystem/leonwinchester/myweapon.pfb or wherever you wanna put them, not your actual disk file paths like C:/whatever and without any natives/stm prefix in it and no version at the end.
+
+Creating a bundle in REE CE and starting from there will simplify some things in regards to file handling as well as letting you get a preview of the final result, but here's the basic list of required steps. 
+
+1. copy a base weapon .pfb file, move it anywhere, then open your copy
+2. update the weapon id inside the app.Weapon component as mentioned earlier
+3. click on the first object in the list, then expand the via.render.Mesh component
+4. look at the .mdf2 and .mesh paths - take that .mdf2 file, copy it next to your pfb or wherever. same for the mesh file you already have and your .tex files.
+5. update the paths in the via.render.Mesh to point to your copied .mdf2 and .mesh files
+6. open the mdf2 and update the .tex paths to your custom ones
+
+Put all the files into your game's natives/stm folder and it should load up ingame as long as your paths are set correctly and you have the bundle ingame ready. 
