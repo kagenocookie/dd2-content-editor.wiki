@@ -71,7 +71,7 @@ I recommend using [REECE](https://github.com/kagenocookie/REE-Content-Editor) or
 If you get any sort of crashing, disabling the bundle with the custom weapon and reloading should fix the save (the game removes unknown items automatically).
 
 ### Prefab editing short guide
-For standalone weapons you need to make sure you're using custom paths for the mdf2 and textures, otherwise it'll conflict with the vanilla weapons. That's the whole point of non-replacer weapons and you can't go around having to modify those. All file paths need to be a relative path like appsystem/leonwinchester/myweapon.pfb or wherever you wanna put them, not your actual disk file paths like C:/whatever and without any natives/stm prefix in it and no version at the end.
+For standalone weapons you need to make sure you're using custom paths for the mdf2 and textures, otherwise it'll conflict with the vanilla weapons. That's the whole point of non-replacer weapons and you can't go around having to modify those. All file paths need to be a relative path like `mymodname/myweapon.pfb` or wherever you wanna put them, not your actual disk file paths like C:/whatever and without any natives/stm prefix in it and no version at the end.
 
 Creating a bundle in REE CE and starting from there will simplify some things in regards to file handling as well as letting you get a preview of the final result, but here's the basic list of required steps. 
 
