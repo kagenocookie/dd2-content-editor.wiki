@@ -1,5 +1,10 @@
 Rough outline of how items work and how to edit / create them. Start by reading the whole [basic guide](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage) because there's good knowledge there.
 
+# REE Content Editor
+Available [here](https://github.com/kagenocookie/REE-Content-Editor), this is the recommended desktop tool for editing file data for DD2, especially starting with v0.8.0 (if not yet, will be released soon), because it provides a more streamlined experience compared to finding / creating the relevant files directly. Under Windows > Entities, you can find a roughly equivalent view as the ingame content editor, although some things are simpler there. The ingame Content Editor is still required because of some runtime code hooks that need to execute for all features to work - this is achieved by outputting a runtime bundle json that the ingame Content Editor can read and use the same as if it was made directly using it.
+
+For custom items and/or mesh parts, it will auto generate some of the necessary .pfb files, auto-assign the IDs, as well as show an immediate preview of your items where possible.
+
 # Editing armors
 - [Set up a bundle](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage#editor-guide)
 - Open up the Items > Styles > [type of item]Style tab
@@ -59,7 +64,7 @@ So:
 8. Item data: set the other parameters to whatever you want
 
 ## Weapons
-I recommend using [REECE](https://github.com/kagenocookie/REE-Content-Editor) or [REasy](https://github.com/seifhassine/REasy) for file editing, as they both make things less error prone compared to other tools.
+I recommend using [REECE](https://github.com/kagenocookie/REE-Content-Editor) for file editing, to make things less error prone compared to other tools.
 
 1. Weapons catalogs: Add a weapon entity and note down the ID
 2. Pfb: Copy an existing weapon .pfb file of whatever similar weapon as the type you're trying to make (appsystem/equipment/wp/*). **Make sure you're using the latest files, otherwise it won't load** - the recommended tools should handle that automatically for you.
@@ -73,13 +78,13 @@ If you get any sort of crashing, disabling the bundle with the custom weapon and
 ### Prefab editing short guide
 For standalone weapons you need to make sure you're using custom paths for the mdf2 and textures, otherwise it'll conflict with the vanilla weapons. That's the whole point of non-replacer weapons and you can't go around having to modify those. All file paths need to be a relative path like `mymodname/myweapon.pfb` or wherever you wanna put them, not your actual disk file paths like C:/whatever and without any natives/stm prefix in it and no version at the end.
 
-Creating a bundle in REE CE and starting from there will simplify some things in regards to file handling as well as letting you get a preview of the final result, but here's the basic list of required steps. 
+Creating a bundle in REE CE (>= v0.8.0) and starting from there will simplify some things in regards to file handling as well as letting you get a preview of the final result, but here's the basic list of required steps. 
 
-1. copy a base weapon .pfb file, move it anywhere, then open your copy
-2. update the weapon id inside the app.Weapon component as mentioned earlier
-3. click on the first object in the list, then expand the via.render.Mesh component
-4. look at the .mdf2 and .mesh paths - take that .mdf2 file, copy it next to your pfb or wherever. same for the mesh file you already have and your .tex files.
-5. update the paths in the via.render.Mesh to point to your copied .mdf2 and .mesh files
-6. open the mdf2 and update the .tex paths to your custom ones
+1. find a base weapon of the weapon type and similar in appearance to your own one
+2. press the "Duplicate" button which will automatically create a copy of the .pfb file
+3. click the eye button to show the .pfb file preview, then on the first object in the list and expand the via.render.Mesh component
+4. take that .mdf2 file, save it as a new file next to your pfb or wherever and point the Mesh component to your new file
+5. put your custom .mesh file into the mesh field as well
+6. open the mdf2 and update the .tex paths to your custom ones and duplicate the materials as needed by your mesh
 
-Put all the files into your game's natives/stm folder and it should load up ingame as long as your paths are set correctly and you have the bundle ingame ready. 
+Now you can apply patches via the menu and go ingame and it should just work. Once you're done and confirmed everything working the way you want it to, you can publish the bundle and zip that up for a release.
