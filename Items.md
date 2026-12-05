@@ -1,9 +1,9 @@
 Rough outline of how items work and how to edit / create them. Start by reading the whole [basic guide](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage) because there's good knowledge there.
 
 # REE Content Editor
-Available [here](https://github.com/kagenocookie/REE-Content-Editor), this is the recommended desktop tool for editing file data for DD2, especially starting with v0.8.0 (if not yet, will be released soon), because it provides a more streamlined experience compared to finding / creating the relevant files directly. Under Windows > Entities, you can find a roughly equivalent view as the ingame content editor, although some things are simpler there. The ingame Content Editor is still required because of some runtime code hooks that need to execute for all features to work - this is achieved by outputting a runtime bundle json that the ingame Content Editor can read and use the same as if it was made directly using it.
+Available [here](https://github.com/kagenocookie/REE-Content-Editor), this is the recommended desktop tool for editing file data for DD2, because it provides a more streamlined experience compared to finding / creating the relevant files directly. Under Windows > Entities, you can find a roughly equivalent view as the ingame content editor, although some things are simpler there, including a 3D preview of any item. 
 
-For custom items and/or mesh parts, it will auto generate some of the necessary .pfb files, auto-assign the IDs, as well as show an immediate preview of your items where possible.
+The ingame Content Editor is still required because of some runtime code hooks that need to execute for all features to work, so the editing is usually still best done from ingame. The desktop tool is able to output a runtime bundle json and all the data that the ingame Content Editor can read and use equivalently so it can also be used as the primary editor for testing purposes, but for installation convenience it's still better to edit data ingame.
 
 # Editing armors
 - [Set up a bundle](https://github.com/kagenocookie/dd2-content-editor/wiki/Basic-usage#editor-guide)
